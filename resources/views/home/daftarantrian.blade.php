@@ -3,7 +3,7 @@
         <div class="flex justify-center items-start min-h-[80vh] mt-14">
             <div
                 class="w-full max-w-4xl bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
-                <h1 class="text-3xl font-bold text-center text-blue-700 dark:text-blue-300 mb-6">Sistem Antrian (Admin)
+                <h1 class="text-2xl font-bold   dark:text-blue-300 mb-6">History Antrian
                 </h1>
                 @if (session('success'))
                     <div
@@ -25,7 +25,7 @@
                     </script>
                 @endif
 
-                <h2 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-200">Daftar Antrian</h2>
+                
                 <div class="overflow-x-auto mb-6">
                     <table id="table-antrian"
                         class="min-w-full text-sm text-left text-gray-500 border border-gray-200 rounded-lg dark:border-gray-700 dark:text-gray-400 shadow">

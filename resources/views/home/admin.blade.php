@@ -83,7 +83,7 @@
 
                     </div>
                 </div>
-                <div class="bg-gray-100 mb-4">
+                <div class=" rounded-lg  mb-4 dark:border-gray-700 ring-1 ring-gray-200">
 
 
                     <div class="mb-4 border-b border-gray-200 dark:border-gray-700">
@@ -103,10 +103,11 @@
 
                         </ul>
                     </div>
-                    <div id="default-tab-content">
+                    <div id="default-tab-content" >
                         <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="profile" role="tabpanel"
                             aria-labelledby="profile-tab">
                            @livewire('chart-antrian-kategori')
+                         
                         </div>
                         <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="dashboard" role="tabpanel"
                             aria-labelledby="dashboard-tab">
