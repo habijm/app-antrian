@@ -104,7 +104,7 @@
                         </ul>
                     </div>
                     <div id="default-tab-content" >
-                        <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="profile" role="tabpanel"
+                        <div class="hidden p-4 rounded-lg dark:bg-gray-800" id="profile" role="tabpanel"
                             aria-labelledby="profile-tab">
                            @livewire('chart-antrian-kategori')
                          
@@ -124,7 +124,7 @@
 
 
                 </div>
-                <div class="flex items-center justify-center mb-4 rounded-sm bg-gray-50 dark:bg-gray-800">
+                {{-- <div class="flex items-center justify-center mb-4 rounded-sm bg-gray-50 dark:bg-gray-800">
 
                     <div class="grid grid-cols-2 gap-4">
                         <div class="flex items-center justify-center rounded-sm bg-gray-50 dark:bg-gray-800 h-28">
@@ -160,7 +160,7 @@
                                 </svg> </p>
                         </div>
                     </div>
-                </div>
+                </div> --}}
             </div> @livewireScripts @livewireStyles
 </x-layoutadmin>
 

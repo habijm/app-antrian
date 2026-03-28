@@ -1,53 +1,80 @@
 <div class="p-4">
-    <div id="chart" class=""></div>
+    <div class="mb-4 flex justify-center">
+        <select id="bulan" wire:model.live="selectedMonth" class="w-48 border-gray-300 rounded-md shadow-sm">
+            @foreach ($months as $month)
+                <option value="{{ $month['value'] }}">
+                    {{ $month['label'] }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+
+    <div class="flex justify-center min-h-[360px]" wire:ignore>
+        <div id="antrian-pie-chart"></div>
+    </div>
 </div>
 
-@push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+@once
     <script>
-        document.addEventListener('livewire:load', function() {
-            // Data dari PHP
-            var chartCategories = @json($chartCategories ?? []);
-            var chartTeller = @json($chartTeller ?? []);
-            var chartCs = @json($chartCs ?? []);
+        document.addEventListener('livewire:init', function() {
+            var chartElement = document.querySelector('#antrian-pie-chart');
 
-            var options = {
-                series: [{
-                        name: 'Teller',
-                        data: chartTeller
-                    },
-                    {
-                        name: 'CS',
-                        data: chartCs
-                    }
-                ],
+            if (!chartElement || !window.ApexCharts) {
+                return;
+            }
+
+            if (window.antrianPieChart) {
+                window.antrianPieChart.destroy();
+            }
+
+            window.antrianPieChart = new window.ApexCharts(chartElement, {
+                series: [{{ $chartTeller }}, {{ $chartCs }}],
                 chart: {
-                    height: 400,
-                    type: 'area'
+                    width: 300,
+                    type: 'pie',
                 },
-                dataLabels: {
-                    enabled: false
-                },
-                stroke: {
-                    curve: 'smooth'
-                },
-                xaxis: {
-                    type: 'category',
-                    categories: chartCategories
+                labels: ['Teller', 'CS'],
+                title: {
+                    text: 'Antrian Bulan {{ $selectedMonthLabel }}',
+                    align: 'center'
                 },
                 tooltip: {
-                    x: {
-                        format: 'dd/MM/yy'
-                    },
+                    y: {
+                        formatter: function(val) {
+                            return val + ' antrian';
+                        }
+                    }
                 },
-            };
+                responsive: [{
+                    breakpoint: 480,
+                    options: {
+                        chart: {
+                            width: 200
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }]
+            });
 
-            // Hapus chart lama jika ada
-            if (window.chartAntrianKategori) {
-                window.chartAntrianKategori.destroy();
-            }
-            window.chartAntrianKategori = new ApexCharts(document.querySelector("#chart"), options);
-            window.chartAntrianKategori.render();
+            window.antrianPieChart.render();
+
+            Livewire.on('antrian-chart-updated', function(event) {
+                var payload = Array.isArray(event) ? event[0] : event;
+
+                if (!window.antrianPieChart || !payload) {
+                    return;
+                }
+
+                window.antrianPieChart.updateSeries([payload.chartTeller, payload.chartCs]);
+                window.antrianPieChart.updateOptions({
+                    title: {
+                        text: 'Antrian Bulan ' + payload.selectedMonthLabel,
+                        align: 'center'
+                    }
+                });
+            });
         });
     </script>
-@endpush
+@endonce
